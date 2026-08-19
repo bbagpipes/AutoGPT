@@ -1,0 +1,98 @@
+{
+  "id": "6a178fc4-5d65-4fd5-9fac-4d9cb84760cf",
+  "version": 1,
+  "is_active": false,
+  "is_template": true,
+  "name": "Personal Research Brief",
+  "description": "Researches a question using current web sources, prepares a cited brief, and requires human approval before returning the result.",
+  "nodes": [
+    {
+      "id": "ed0478b7-a240-463a-a2bf-e2087b34f02f",
+      "block_id": "c0a8e994-ebf1-4a9c-a4d8-89d09c86741b",
+      "input_default": {
+        "name": "research_question",
+        "title": "Research question",
+        "description": "Ask one focused question for the assistant to research.",
+        "value": null
+      },
+      "metadata": {
+        "position": {
+          "x": -600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "d77d5303-ab41-4437-9e30-3e247739248d",
+      "block_id": "c8a5f2e9-8b3d-4a7e-9f6c-1d5e3c9b7a4f",
+      "input_default": {
+        "model": "perplexity/sonar",
+        "system_prompt": "Create a concise research brief using current, credible sources. Separate verified facts from inference, include source links next to the claims they support, note meaningful disagreement or uncertainty, and end with practical next steps. Do not take external actions or claim that an action was completed.",
+        "max_tokens": 2000
+      },
+      "metadata": {
+        "position": {
+          "x": -150,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "92050db3-f36c-4795-b58f-02fb028d80a1",
+      "block_id": "8b2a7b3c-6e9d-4a5f-8c1b-2e3f4a5b6c7d",
+      "input_default": {
+        "name": "Sourced research brief",
+        "editable": true
+      },
+      "metadata": {
+        "position": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "6d3f8eed-6386-44c8-83c0-7634ada5cda1",
+      "block_id": "363ae599-353e-4804-937e-b2ee3cef3da4",
+      "input_default": {
+        "name": "approved_research_brief",
+        "title": "Approved research brief",
+        "description": "The sourced brief after human review.",
+        "format": "",
+        "escape_html": false
+      },
+      "metadata": {
+        "position": {
+          "x": 750,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "81ed4ba0-4df8-46fd-a276-49a862c09c1e",
+      "source_id": "ed0478b7-a240-463a-a2bf-e2087b34f02f",
+      "sink_id": "d77d5303-ab41-4437-9e30-3e247739248d",
+      "source_name": "result",
+      "sink_name": "prompt",
+      "is_static": false
+    },
+    {
+      "id": "c7637e53-8ad5-4715-b565-6d10ad57eeaa",
+      "source_id": "d77d5303-ab41-4437-9e30-3e247739248d",
+      "sink_id": "92050db3-f36c-4795-b58f-02fb028d80a1",
+      "source_name": "response",
+      "sink_name": "data",
+      "is_static": false
+    },
+    {
+      "id": "914058b1-353a-44e0-b8f5-b45b937f1940",
+      "source_id": "92050db3-f36c-4795-b58f-02fb028d80a1",
+      "sink_id": "6d3f8eed-6386-44c8-83c0-7634ada5cda1",
+      "source_name": "approved_data",
+      "sink_name": "value",
+      "is_static": false
+    }
+  ]
+}
